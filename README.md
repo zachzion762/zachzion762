@@ -10,15 +10,15 @@ C++, Python, CircuitPython, Arduino · RP2040, Teensy 4.1, ESP32, Raspberry Pi �
 
 An open controller platform: small I/O nodes you snap onto DIN rail (analog in, digital in/out, temperature, pH, EC), a Raspberry Pi gateway with a web console, and a browser-based programming environment. Works with Home Assistant out of the box. CAN bus is the first bus it speaks, with boards for other protocols like Modbus and Ethernet on the way. Private for now, public once the hardware is proven.
 
-First job is hydroponic peppers:
+#### First job: hydroponic peppers
 
 <p align="center">
   <img src="assets/peppers.svg" alt="Hydroponic peppers running on a Railhead CAN bus" width="100%">
 </p>
 
-### Hardware
+#### Railhead hardware
 
-Part of the Railhead ecosystem, but each board stands on its own. The transmitters put out a standard 4–20 mA signal, so they'll work with any PLC or controller, not just mine.
+Each board stands on its own too. The transmitters put out a standard 4–20 mA signal, so they'll work with any PLC or controller, not just mine.
 
 <table>
 <tr>
