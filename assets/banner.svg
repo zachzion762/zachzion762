@@ -1,51 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Zach — CAN-bus controllers and industrial I/O">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="Zach: hydroponic peppers on a CAN-bus controller, animated">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0b1117"/>
-      <stop offset="1" stop-color="#13202b"/>
+      <stop offset="1" stop-color="#111c25"/>
     </linearGradient>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#1d2c38" stroke-width="1"/>
+      <path d="M24 0H0V24" fill="none" stroke="#18242e" stroke-width="1"/>
     </pattern>
-    <linearGradient id="bus" x1="0" x2="1">
-      <stop offset="0" stop-color="#f5a524" stop-opacity="0"/>
-      <stop offset=".15" stop-color="#f5a524"/>
-      <stop offset=".85" stop-color="#f5a524"/>
-      <stop offset="1" stop-color="#f5a524" stop-opacity="0"/>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#1c5fa8"/>
     </linearGradient>
-    <style>
-      .t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-      .pulse{animation:move 3.2s linear infinite}
-      @keyframes move{from{transform:translateX(-60px)}to{transform:translateX(1260px)}}
-      .blink{animation:blink 1.1s steps(1) infinite}
-      @keyframes blink{50%{opacity:0}}
-    </style>
+    <clipPath id="tankIn"><rect x="832" y="272" width="226" height="96" rx="4"/></clipPath>
+    <g id="pepperR"><path d="M0 0C6 2 8 10 6 22C5 30 1 34 0 36C-1 34-5 30-6 22C-8 10-6 2 0 0Z" fill="#d7263d"/><path d="M-4 1Q0-4 4 1Q0 3-4 1Z" fill="#3f9b3a"/><path d="M0-1V-6" stroke="#3f9b3a" stroke-width="2"/></g>
+    <g id="pepperO"><path d="M0 0C6 2 8 10 6 22C5 30 1 34 0 36C-1 34-5 30-6 22C-8 10-6 2 0 0Z" fill="#f08a24"/><path d="M-4 1Q0-4 4 1Q0 3-4 1Z" fill="#3f9b3a"/><path d="M0-1V-6" stroke="#3f9b3a" stroke-width="2"/></g>
+    <g id="pepperG"><path d="M0 0C5 2 7 9 5 19C4 26 1 29 0 31C-1 29-4 26-5 19C-7 9-5 2 0 0Z" fill="#4caf50"/><path d="M0-1V-6" stroke="#2e7d32" stroke-width="2"/></g>
+    <g id="leaf"><path d="M0 0C6-6 16-6 22 0C16 6 6 6 0 0Z" fill="#3f9b3a"/><path d="M1 0H20" stroke="#2e7d32" stroke-width="1"/></g>
   </defs>
-  <rect width="1200" height="300" fill="url(#bg)"/>
-  <rect width="1200" height="300" fill="url(#grid)"/>
 
-  <!-- CAN bus: two twisted lines with nodes -->
-  <g transform="translate(0,222)">
-    <path d="M0 0 H1200" stroke="url(#bus)" stroke-width="3"/>
-    <path d="M0 12 H1200" stroke="#3aa0ff" stroke-opacity=".8" stroke-width="3"/>
-    <g fill="#0b1117" stroke="#9fb3c4" stroke-width="2">
-      <rect x="150" y="-36" width="70" height="26" rx="4"/>
-      <rect x="380" y="-36" width="70" height="26" rx="4"/>
-      <rect x="610" y="-36" width="70" height="26" rx="4"/>
-      <rect x="840" y="-36" width="70" height="26" rx="4"/>
-      <rect x="1040" y="-36" width="70" height="26" rx="4"/>
+  <rect width="1200" height="460" fill="url(#bg)"/>
+  <rect width="1200" height="460" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="40" y="70" font-size="48" font-weight="700" fill="#e6edf3">Zach<tspan fill="#f5a524">_<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="1.1s" repeatCount="indefinite"/></tspan></text>
+    <text x="42" y="102" font-size="17" fill="#9fb3c4">industrial automation · CAN-bus controllers · DIN-rail I/O</text>
+    <!-- live frame readout -->
+    <g font-size="14" fill="#5f7a8f" text-anchor="end">
+      <text x="1160" y="66">can0  0x181  [8]  02 1F 00 00 A4 01 00 00<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;0.33;0.99;1" calcMode="discrete" dur="3s" repeatCount="indefinite"/></text>
+      <text x="1160" y="66" opacity="0">can0  0x182  [8]  5E 02 00 00 3C 00 00 00<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.33;0.66;1" calcMode="discrete" dur="3s" repeatCount="indefinite"/></text>
+      <text x="1160" y="66" opacity="0">can0  0x201  [2]  01 00<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.33;0.66;1" calcMode="discrete" dur="3s" repeatCount="indefinite"/></text>
+      <text x="1160" y="88" fill="#3d5466">pH 6.1   EC 2.4 mS   21.8 °C   pump ON</text>
     </g>
-    <g stroke="#9fb3c4" stroke-width="2">
-      <path d="M178 -10V0M192 -10V12M408 -10V0M422 -10V12M638 -10V0M652 -10V12M868 -10V0M882 -10V12M1068 -10V0M1082 -10V12"/>
-    </g>
-    <g class="t" font-size="12" fill="#9fb3c4" text-anchor="middle">
-      <text x="185" y="-18">AI</text><text x="415" y="-18">DI</text><text x="645" y="-18">DO</text><text x="875" y="-18">Pt100</text><text x="1075" y="-18">GW</text>
-    </g>
-    <g fill="#3ddc84"><circle cx="214" cy="-30" r="3"/><circle cx="444" cy="-30" r="3"/><circle cx="674" cy="-30" r="3"/><circle cx="904" cy="-30" r="3"/><circle cx="1104" cy="-30" r="3" class="blink"/></g>
-    <rect class="pulse" x="0" y="-3" width="40" height="9" rx="4" fill="#f5a524"/>
   </g>
 
-  <text x="60" y="100" class="t" font-size="56" font-weight="700" fill="#e6edf3">Zach<tspan fill="#f5a524" class="blink">_</tspan></text>
-  <text x="62" y="140" class="t" font-size="20" fill="#9fb3c4">industrial automation · CAN-bus controllers · DIN-rail I/O</text>
-  <text x="62" y="170" class="t" font-size="15" fill="#5f7a8f">$ candump can0  →  0x181  [8]  02 1F 00 00 A4 01 00 00</text>
+  <!-- Field wiring from nodes (drawn first, sits behind plumbing) -->
+  <g stroke="#56697a" stroke-width="1.5" stroke-dasharray="3 3" fill="none">
+    <path d="M560 398V366"/>
+    <path d="M720 398V234"/>
+    <path d="M940 398V370"/>
+    <path d="M1030 398V370"/>
+  </g>
+
+  <!-- Supply pipe: tank -> pump -> up -> into channel -->
+  <path d="M840 352H262V198H316V214" fill="none" stroke="#24333f" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M840 352H262V198H316V214" fill="none" stroke="#3aa0ff" stroke-width="4" stroke-linejoin="round" stroke-dasharray="8 10">
+    <animate attributeName="stroke-dashoffset" from="36" to="0" dur="0.9s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Pump -->
+  <g transform="translate(560 352)">
+    <rect x="-22" y="-16" width="44" height="32" rx="5" fill="#1a2630" stroke="#9fb3c4" stroke-width="2"/>
+    <g>
+      <circle r="9" fill="none" stroke="#4aa8ff" stroke-width="2"/>
+      <path d="M0-8V8M-8 0H8" stroke="#4aa8ff" stroke-width="2"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Grow channel (NFT) with flowing film -->
+  <rect x="300" y="210" width="604" height="26" rx="6" fill="#1f2c37" stroke="#56697a" stroke-width="1.5"/>
+  <rect x="304" y="224" width="596" height="8" rx="3" fill="url(#water)"/>
+  <path d="M306 227H898" stroke="#9fd2ff" stroke-width="2" stroke-dasharray="6 18">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Drain drips into tank -->
+  <g fill="#4aa8ff">
+    <circle cx="896" cy="238" r="3"><animate attributeName="cy" values="238;300" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="896" cy="238" r="3"><animate attributeName="cy" values="238;300" dur="1.2s" begin="0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="896" cy="238" r="3"><animate attributeName="cy" values="238;300" dur="1.2s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" begin="0.8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Reservoir -->
+  <g>
+    <rect x="830" y="270" width="230" height="100" rx="6" fill="#0e1820" stroke="#9fb3c4" stroke-width="2"/>
+    <g clip-path="url(#tankIn)">
+      <rect x="832" y="320" width="226" height="50" fill="url(#water)" opacity="0.9">
+        <animate attributeName="y" values="320;292;320" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="50;78;50" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <path d="M832 320q14-4 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#9fd2ff" stroke-width="2">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-14 -14;0 -28;-14 -14;0 0" dur="8s" repeatCount="indefinite"/>
+      </path>
+      <!-- EC/pH probe -->
+      <rect x="936" y="326" width="8" height="44" rx="3" fill="#c9d4dd"/>
+      <!-- level float rides the water -->
+      <circle cx="1030" cy="316" r="7" fill="#f5a524">
+        <animate attributeName="cy" values="316;288;316" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M1030 322V370" stroke="#c9d4dd" stroke-width="2"/>
+    </g>
+    <text x="1052" y="290" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#5f7a8f" text-anchor="end">RES-1</text>
+  </g>
+
+  <!-- Pepper plants in net cups -->
+  <g>
+    <g transform="translate(370 210)">
+      <path d="M-9 0L-6 10H6L9 0Z" fill="#2f3e4a"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-2;2;-2" dur="5s" repeatCount="indefinite"/>
+        <path d="M0 0C-4-30 4-50 0-82M0-40C10-50 18-55 26-60M0-58C-10-64-18-68-24-74" fill="none" stroke="#3f7d3a" stroke-width="3"/>
+        <use href="#leaf" transform="translate(0 -82) rotate(-70)"/><use href="#leaf" transform="translate(0 -82) rotate(-120)"/>
+        <use href="#leaf" transform="translate(26 -60) rotate(-20)"/><use href="#leaf" transform="translate(-24 -74) rotate(-160)"/>
+        <use href="#leaf" transform="translate(0 -20) rotate(20)"/>
+        <use href="#pepperR" transform="translate(20 -54)"/><use href="#pepperG" transform="translate(-18 -66)"/>
+      </g>
+    </g>
+    <g transform="translate(480 210)">
+      <path d="M-9 0L-6 10H6L9 0Z" fill="#2f3e4a"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="2;-2;2" dur="6s" repeatCount="indefinite"/>
+        <path d="M0 0C4-30-4-55 0-90M0-46C-10-54-20-58-28-62M0-66C10-72 18-76 24-82" fill="none" stroke="#3f7d3a" stroke-width="3"/>
+        <use href="#leaf" transform="translate(0 -90) rotate(-60)"/><use href="#leaf" transform="translate(0 -90) rotate(-125)"/>
+        <use href="#leaf" transform="translate(-28 -62) rotate(-170)"/><use href="#leaf" transform="translate(24 -82) rotate(-25)"/>
+        <use href="#leaf" transform="translate(0 -26) rotate(160)"/>
+        <use href="#pepperO" transform="translate(-22 -56)"/><use href="#pepperR" transform="translate(18 -76)"/><use href="#pepperG" transform="translate(4 -40)"/>
+      </g>
+    </g>
+    <g transform="translate(590 210)">
+      <path d="M-9 0L-6 10H6L9 0Z" fill="#2f3e4a"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-1.5;2;-1.5" dur="5.5s" repeatCount="indefinite"/>
+        <path d="M0 0C-3-28 3-48 0-76M0-36C10-44 18-48 26-52M0-54C-10-60-18-64-24-70" fill="none" stroke="#3f7d3a" stroke-width="3"/>
+        <use href="#leaf" transform="translate(0 -76) rotate(-75)"/><use href="#leaf" transform="translate(0 -76) rotate(-115)"/>
+        <use href="#leaf" transform="translate(26 -52) rotate(-15)"/><use href="#leaf" transform="translate(-24 -70) rotate(-165)"/>
+        <use href="#pepperR" transform="translate(22 -46)"/><use href="#pepperR" transform="translate(-20 -62)"/>
+      </g>
+    </g>
+    <g transform="translate(700 210)">
+      <path d="M-9 0L-6 10H6L9 0Z" fill="#2f3e4a"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="2;-1.5;2" dur="6.5s" repeatCount="indefinite"/>
+        <path d="M0 0C4-32-4-56 0-88M0-44C-10-52-20-56-28-60M0-64C10-70 18-74 24-80" fill="none" stroke="#3f7d3a" stroke-width="3"/>
+        <use href="#leaf" transform="translate(0 -88) rotate(-65)"/><use href="#leaf" transform="translate(0 -88) rotate(-120)"/>
+        <use href="#leaf" transform="translate(-28 -60) rotate(-170)"/><use href="#leaf" transform="translate(24 -80) rotate(-20)"/>
+        <use href="#leaf" transform="translate(0 -24) rotate(15)"/>
+        <use href="#pepperG" transform="translate(-22 -54)"/><use href="#pepperO" transform="translate(18 -74)"/>
+      </g>
+    </g>
+    <g transform="translate(810 210)">
+      <path d="M-9 0L-6 10H6L9 0Z" fill="#2f3e4a"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="-2;1.5;-2" dur="5.2s" repeatCount="indefinite"/>
+        <path d="M0 0C-4-30 4-50 0-80M0-38C10-46 18-50 26-56M0-56C-10-62-18-66-24-72" fill="none" stroke="#3f7d3a" stroke-width="3"/>
+        <use href="#leaf" transform="translate(0 -80) rotate(-70)"/><use href="#leaf" transform="translate(0 -80) rotate(-118)"/>
+        <use href="#leaf" transform="translate(26 -56) rotate(-20)"/><use href="#leaf" transform="translate(-24 -72) rotate(-160)"/>
+        <use href="#pepperR" transform="translate(20 -50)"/><use href="#pepperO" transform="translate(-18 -66)"/><use href="#pepperR" transform="translate(-4 -30)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- CAN bus -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <path d="M20 432H1180" stroke="#f5a524" stroke-width="3"/>
+    <path d="M20 442H1180" stroke="#3aa0ff" stroke-width="3"/>
+    <text x="22" y="456" font-size="10" fill="#5f7a8f">CAN_H / CAN_L  125 kbit/s</text>
+    <rect x="14" y="426" width="6" height="22" fill="#9fb3c4"/><rect x="1180" y="426" width="6" height="22" fill="#9fb3c4"/>
+
+    <!-- nodes: x center, label -->
+    <g fill="#121b23" stroke="#9fb3c4" stroke-width="2">
+      <rect x="50" y="398" width="120" height="26" rx="4"/>
+      <rect x="520" y="398" width="80" height="26" rx="4"/>
+      <rect x="680" y="398" width="80" height="26" rx="4"/>
+      <rect x="900" y="398" width="80" height="26" rx="4"/>
+      <rect x="1000" y="398" width="60" height="26" rx="4"/>
+    </g>
+    <g stroke="#9fb3c4" stroke-width="2">
+      <path d="M100 424V432M120 424V442M550 424V432M570 424V442M710 424V432M730 424V442M930 424V432M950 424V442M1022 424V432M1038 424V442"/>
+    </g>
+    <g font-size="11" fill="#c9d4dd" text-anchor="middle">
+      <text x="104" y="415">GATEWAY</text><text x="556" y="415">PUMP</text><text x="716" y="415">TEMP</text><text x="936" y="415">pH/EC</text><text x="1026" y="415">LVL</text>
+    </g>
+    <!-- status LEDs -->
+    <g>
+      <circle cx="162" cy="405" r="3" fill="#3ddc84"><animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/></circle>
+      <circle cx="592" cy="405" r="3" fill="#3ddc84"><animate attributeName="opacity" values="0.2;0.2;1;0.2" keyTimes="0;0.5;0.6;1" dur="2s" begin="0.6s" repeatCount="indefinite"/></circle>
+      <circle cx="752" cy="405" r="3" fill="#3ddc84"><animate attributeName="opacity" values="1;0.2;1" keyTimes="0;0.15;1" dur="2.6s" begin="1s" repeatCount="indefinite"/></circle>
+      <circle cx="972" cy="405" r="3" fill="#3ddc84"><animate attributeName="opacity" values="1;0.2;1" keyTimes="0;0.15;1" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="1052" cy="405" r="3" fill="#3ddc84"><animate attributeName="opacity" values="1;0.2;1" keyTimes="0;0.15;1" dur="3s" begin="0.5s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- frames on the wire -->
+    <rect y="428" opacity="0" width="28" height="8" rx="3" fill="#ffd27a"><animate attributeName="x" values="930;100" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="2.4s" repeatCount="indefinite"/></rect>
+    <rect y="428" opacity="0" width="20" height="8" rx="3" fill="#ffd27a"><animate attributeName="x" values="1022;100" dur="3s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="3s" begin="0.5s" repeatCount="indefinite"/></rect>
+    <rect y="428" opacity="0" width="20" height="8" rx="3" fill="#ffd27a"><animate attributeName="x" values="710;100" dur="1.8s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.92;1" dur="1.8s" begin="1s" repeatCount="indefinite"/></rect>
+    <rect y="438" opacity="0" width="24" height="8" rx="3" fill="#8fd0ff"><animate attributeName="x" values="110;550" dur="2s" begin="0.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="2s" begin="0.2s" repeatCount="indefinite"/></rect>
+  </g>
 </svg>
