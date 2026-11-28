@@ -2,7 +2,7 @@
 
 Electrician who can't leave well enough alone. If I can build it instead of buying it, I'm building it, from the PCB up to the software.
 
-C++, Python, CircuitPython, Arduino · RP2040, Teensy 4.1, ESP32, Raspberry Pi · KiCad, Fusion 360, 3D printing · CANopen, Modbus, MQTT, Home Assistant, Linux · 4–20 mA and 24 V industrial I/O
+C++, Python, CircuitPython, Arduino · RP2040, Teensy 4.1, ESP32, Raspberry Pi · KiCad, Fusion 360, 3D printing · CANopen, MQTT, Home Assistant, Linux · 4–20 mA and 24 V industrial I/O
 
 ## Projects
 
