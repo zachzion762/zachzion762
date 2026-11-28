@@ -13,7 +13,7 @@ A CAN-bus controller platform made of small nodes you snap onto DIN rail (analog
 First job is hydroponic peppers:
 
 <p align="center">
-  <img src="assets/banner.svg" alt="Hydroponic peppers running on a Railhead CAN bus" width="100%">
+  <img src="assets/peppers.svg" alt="Hydroponic peppers running on a Railhead CAN bus" width="100%">
 </p>
 
 ### Hardware
